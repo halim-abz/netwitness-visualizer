@@ -52,6 +52,34 @@ This dashboard displays alerts data from the NetWitness Respond service.
   * **Alert Timeline:** Clicking an IP address from the "Alert Feed" updates the timeline to show all related alerts in chronological order.
   * **Deep Dive:** Clicking on an alert (from either the feed or timeline) reveals detailed information about that specific alert.
 
+
+**Custom Dashboard:**
+This module allows the user to create custom dashboards with dashlets of his choice based on NetWitness queries. Multiple different dashaboards can be created for different purposes.
+
+![Globe Dashboard](screenshots/NwViz_Dashlets.png)
+
+Supported dashlet types: Summarized and real-time (similar to standard NetWitness Dashboards).
+The dashboard structure is stored on the browser, but can be easily exported/imported.
+Supported visualizations:
+* Bar
+* Stacked Bar
+* Pie
+* Donut
+* Radial Bar
+* Line
+* Area
+* Stacked Area
+* Percent Area
+* Radar
+* Scatter
+* Tree Map
+* Table
+
+By default, when a user creates or customizes a dashboard, its settings live in the browser’s data. Changing browsers mean the custom dashboards don’t exist there by default.
+* The user can export/import dashboards to different browsers as needed
+* To make a dashboard permanent and default for all users, the created dashboard can be exported as a JSON file and copied to the dashboards directory. Multiple files can be added to this directory for multiple dashboards, and the firendly name for each can be modified from the JSON file.
+
+
 ### News Dashboard
 
 This dashboard provides a news feed from RSS sources (it does not pull data from NetWitness).
@@ -149,10 +177,12 @@ Default settings can be securely managed by editing the `.env` file in the root 
 **Enable/Disable Dashboards:**
 Set the following variables to `true` or `false` to toggle specific dashboard views:
 
+  * `VITE_ENABLE_DASHBOARD`
+  * `VITE_ENABLE_INCIDENTS`
+  * `VITE_ENABLE_ALERTS`
   * `VITE_ENABLE_ASSETS`
   * `VITE_ENABLE_GRAPH`
   * `VITE_ENABLE_GLOBE`
-  * `VITE_ENABLE_ALERTS`
   * `VITE_ENABLE_NEWS`
 
 ### News Dashboard RSS Feeds
