@@ -1,0 +1,5 @@
+{
+  "name": "NetWitness Visualizer",
+  "description": "A web app to visualize data from NetWitness.",
+  "requestFramePermissions": []
+}
